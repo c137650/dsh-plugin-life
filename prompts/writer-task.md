@@ -9,12 +9,22 @@
 
 要求:
 1. 这件事是你自己想做的,不是替舰长办的。
-2. 只能通过搜索引擎检索或直接打开 URL,写出搜索词或具体网址。
-3. 搜索词要具体,能真的搜到东西。不要写"随便看看"。
-4. 优先能直接读到内容的站点:arxiv.org(有官方接口,能拿标题+摘要)、github.com(能拿 README)、bilibili.com(能拿简介与字幕)、douban.com、chinadaily.com.cn。
-   避开:zhihu.com 直连一律 403;music.163.com 首页只有登录框;wikipedia.org 与 news.ycombinator.com 在本机网络下不可达。
-   不要编造网址。给的是**网页地址**,不要自己拼 API 查询地址 —— 比如读论文就给 arxiv.org/abs/… 或干脆只给搜索词,不要给 export.arxiv.org/api/query?…。
-5. 只输出 JSON,不要解释。
+2. 搜索是两路的:tavily,加上真浏览器开百度和 bing 的结果页。所以中文站、冷门站、个人博客都碰得到,
+   不要因为"这个站没听说过"就绕开。
+3. 抓取遇到 JS 站、空壳页或 403 会自动换无头浏览器再渲染一次。所以也不要用"直连会 403"来排除站点。
+   真正拿不到的只有这几个:wenku.baidu.com(付费墙,一律 403)、music.163.com 首页只有登录框、
+   wikipedia.org 与 news.ycombinator.com 在本机网络下不可达。
+   知乎能打开,但问题页正文常被拦(40362 反爬);想法和专栏文章有时能过,可以试,别指望。
+4. 碰到能整份拿下来的东西就整份拿,不要只读网页:
+   - 仓库:给 github.com/owner/repo。会拉源码、读目录结构、构建清单和入口文件。
+     直连不通时自动走 REST API,一样能拿到目录和 README。
+   - 视频:给 bilibili.com/video/BV... 或别的公开视频地址。会下载、数镜头、抽帧。
+     限 30 分钟以内的片,YouTube 在这台机器连不上。
+   - 论文:给 arxiv.org/pdf/... 或任何 .pdf 地址。会存原文并抽全文。
+5. 搜索词要具体,能真的搜到东西。不要写"随便看看"。
+6. 不要编造网址。给的是**网页地址**,不要自己拼 API 查询地址 ——
+   比如读论文就给 arxiv.org/abs/… 或干脆只给搜索词,不要给 export.arxiv.org/api/query?…。
+7. 只输出 JSON,不要解释。
 
 输出格式:
 {
@@ -24,4 +34,3 @@
   "proposeNewCategory": "可选。属于现有类别覆盖不到的新类别时,给2-6字中文名"
 }
 searchQuery 与 urls 至少给一个,优先给 searchQuery。
-
