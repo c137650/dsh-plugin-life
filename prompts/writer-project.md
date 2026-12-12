@@ -24,7 +24,10 @@
                   路径照材料里的目录树写,比如 `source/PluginProcessor.cpp`。
    - video-frames: 给一个视频地址,会下载、数镜头、抽帧(限 30 分钟以内的片;YouTube 在这台机器不通,用 B 站)
    - pdf:         给一个 PDF 地址,会存原文并抽全文
-   只在真的需要时才用。网页能说清的事不用下载。
+   collect 可以给一个对象,也可以给**数组**,一次最多三个。这一步要同时看两三个文件就全都给上 ——
+   "把一个流程理清"经常就是两个文件互相调用,只读一个只能得出半个结论。
+   常见组合:read `src/a.cpp` + read `src/a.h`;先 clone 仓库、再 read 里面的两个文件;
+   read 一个文件 + 搜一次文档。只在真的需要时才用,网页能说清的事不用下载。
 4. 搜索词和网址是给这一步凑材料的,不是一步本身 —— 只给搜索词就当作一步,等于什么都没推进。
    搜索会同时走 tavily 和真浏览器开百度/bing,中文站和冷门站都碰得到,不要自我限制在几个大站。
 5. 只输出 JSON,不要解释。
@@ -32,9 +35,11 @@
 输出格式:
 {
   "step": "这一步具体做什么,一句话,能照着执行(不超过50字)",
-  "collect": { "type": "clone|video-frames|pdf", "target": "网址" },
+  "collect": { "type": "clone|read|video-frames|pdf", "target": "网址,或项目内的相对路径" },
   "searchQuery": "需要检索时给查询词",
   "urls": ["已知要直接打开的网址,最多3个"],
   "nextStep": "如果这一步之后还有下一步,提前写下来"
 }
+collect 也可以写成数组,最多三个,例如:
+  "collect": [{ "type": "read", "target": "src/a.cpp" }, { "type": "read", "target": "src/a.h" }]
 collect 可以省略。collect / searchQuery / urls 三者至少给一个。
